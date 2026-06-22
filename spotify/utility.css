@@ -1,0 +1,49 @@
+.border {
+    border: 2px solid red;
+    margin: 5px;
+}
+
+.gap-10 {
+    gap: 10px;
+}
+.flex-col {
+    flex-direction: column;
+}
+
+.flex {
+    display: flex;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.bg-black {
+    background-color: rgb(57, 52, 52);
+     /* background-color: aqua; */
+
+
+}
+.rounded {
+    border-radius: 5px;
+}
+
+.m-1 {
+    margin: 10px;
+}
+
+.p-1 {
+    padding: 10px;
+}
+.invert {
+    filter: invert(1);
+}
+    

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Start</title>
+    <style>
+        body {
+            color: white;
+            background-color: black;
+            position: relative;
+            margin: 0;
+            font-family: Arial, sans-serif;
+           
+        }
+
+        .header {
+            background-color: aqua;
+            color: black;
+            font-size: 1rem;
+            height: 50px;
+            width: 97vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            margin: auto
+        }
+
+        .header .top {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        #crctAlert {
+            background-color: #00ff80;
+            color: white;
+            margin: 20px 0px 20px 0px;
+            font-size: 2rem;
+            padding: 10px 0px 10px 10px;
+            display: none;
+            box-sizing: border-box;
+
+        }
+
+        #wrongAlert {
+            background-color: red;
+            color: white;
+            margin: 20px 0px 20px 0px;
+            font-size: 2rem;
+            padding: 10px 0px 10px 10px;
+            display: none;
+            box-sizing: border-box;
+        }
+
+        .main {
+            background-color: rgb(253, 253, 8, 0.9);
+            color: black;
+            margin: 10px 0px 10px 0px;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 50px auto;
+            width: 97vw;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-evenly;
+            position: relative;
+            bottom: 25px;
+            box-sizing: border-box;
+
+        }
+
+        .pre {
+            color: red;
+            font-size: 2rem;
+            font-weight: bold;
+
+        }
+
+        .submit-btn {
+            display: block;
+            margin: auto;
+            height: 40px;
+            width: 20vw;
+            background-color: aqua;
+            color: black;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+        }
+
+        .submit-btn:hover {
+            background-color: rgb(98, 228, 228);
+        }
+
+        #statusBar {
+            height: 50px;
+            width: 97vw;
+            background-color: aqua;
+            box-sizing: border-box;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 10px 5px 10px;
+            font-size: 1.5rem;
+            position: relative;
+            bottom: 66px;
+            margin: auto;
+        }
+
+        .question-display {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .option-btn {
+            background-color: #222;
+            /* dark background */
+            color: white;
+            /* text color */
+            padding: 10px 15px;
+            margin: 5px 0;
+            border: 2px solid #00FF7F;
+            /* bright green border */
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease,
+                transform 0.2s ease;
+        }
+
+        .option-btn:hover {
+            background-color: lightblue;
+            /* bright green on hover */
+            color: black;
+            transform: scale(1.05);
+        }
+
+        #displayNumberOfQuestion {
+            font-size: 2rem;
+            font-weight: bold;
+            color: black;
+        }
+
+        .sec {
+            color: red;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+        } */
+
+        /* Header */
+        .header {
+            background-color: aqua;
+            color: black;
+            font-size: 1rem;
+            height: auto;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .header .top {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Alerts */
+        #crctAlert,
+        #wrongAlert {
+            display: none;
+            font-size: 1.5rem;
+            padding: 10px;
+            margin: 10px auto;
+            width: 90%;
+            text-align: center;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        #crctAlert {
+            background-color: #00ff80;
+            color: white;
+        }
+
+        #wrongAlert {
+            background-color: red;
+            color: white;
+        }
+
+        /* Main quiz area */
+        .main {
+            background-color: rgba(253, 253, 8, 0.9);
+            color: black;
+            margin: 50px auto;
+            padding: 15px;
+            border-radius: 5px;
+            width: 90%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            
+        }
+
+        .pre {
+            color: red;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .submit-btn {
+            padding: 10px;
+            min-width: 120px;
+            background-color: aqua;
+            color: black;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: rgb(98, 228, 228);
+        }
+
+        /* Status bar */
+        #statusBar {
+            background-color: aqua;
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 10px;
+            font-size: 1rem;
+            position: absolute;
+            bottom: -70px;
+            left: 10px;
+        }
+
+        .question-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .option-btn {
+            background-color: #222;
+            color: white;
+            padding: 10px 15px;
+            margin: 5px 0;
+            border: 2px solid #00FF7F;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+            text-align: left;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .option-btn:hover {
+            background-color: lightblue;
+            color: black;
+            transform: scale(1.05);
+        }
+
+        /* Small devices */
+        @media screen and (max-width: 720px) {
+            .header {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .header .top {
+                font-size: 1.2rem;
+            }
+
+            .main {
+                width: 95%;
+                padding: 10px;
+            }
+
+            .pre {
+                font-size: 1.2rem;
+            }
+
+            .submit-btn {
+                width: 100%;
+              
+
+            }
+
+            #statusBar {
+                flex-direction: column;
+                text-align: center;
+                position: relative;
+                bottom: 10px;
+            }
+        }
+
+        /* Very small devices */
+        @media screen and (max-width: 480px) {
+            .header .top {
+                font-size: 1rem;
+            }
+
+            .pre,
+            .question-display {
+                font-size: 1rem;
+                text-align: center;
+            }
+
+            .option-btn {
+                font-size: 0.9rem;
+                padding: 8px;
+            }
+
+            #statusBar {
+                font-size: 0.9rem;
+                position: relative;
+                bottom: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+        <div id="playerName" class="top"></div>
+        <div id="subjectDisplay" class="top"></div>
+    </div>
+
+
+    <div id="crctAlert"></div>
+    <div id="wrongAlert"></div>
+    <div class="main">
+
+        <h1 class="pre">Select the Correct Option</h1>
+
+        <div class="quiz-container">
+
+            <span id="displayNumberOfQuestion"></span>
+
+            <span class="question-display"></span>
+
+            <span id="reverseSecond" class="sec"></span>
+
+            <ul class="options"></ul>
+
+            <button class="submit-btn">Submit</button>
+
+        </div>
+    </div>
+
+    <div id="statusBar">
+
+
+        <span id="totalQuestion" class="status"></span>
+
+        <span id="correctAnswer" class="status"></span>
+
+        <span id="incorrectAnswer" class="status"></span>
+
+        <span id="remaningQuestion" class="status"></span>
+
+    </div>
+
+    <script src="/quizLogic.js"></script>
+
+</body>
+
+</html>

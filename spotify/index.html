@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+    <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
+    <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-solid-rounded.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/png" href="/icon.png">
+
+
+    <title>Spotify - Web Player: Music for everyone</title>
+</head>
+
+<body>
+
+
+
+    <!--<h1>Hi This is Spotify Clone</h1>-->
+    <div class="container flex">
+
+        <div class="left">
+            <div class="close">✖</div>
+
+            <div class="home p-1 bg-black m-1 rounded">
+                <div class="logo"><img src="logo.svg" alt="Spotify">Spotify</div>
+                <ul>
+                    <li><img src="home.svg" alt="Home">Home</li>
+                    <li><img src="search.svg" alt="Search">Search</li>
+                </ul>
+            </div>
+
+            <div class="library bg-black p-1 m-1 rounded flex gap-10">
+                <div class="heading">
+
+                    <h2>Your Library</h2>
+                    <img src="plus.svg" alt="PlusIcon">
+                </div>
+
+                <div class="songList">
+                    <ul>
+
+                    </ul>
+                </div>
+
+
+
+                <div class="footer">
+                    <a href="https://www.spotify.com/pk-en/legal/" target="_blank">Legal</a>
+                    <a href="https://www.spotify.com/pk-en/safetyandprivacy/" target="_blank">Safety & Privacy
+                        Center</a>
+                    <a href="https://www.spotify.com/pk-en/legal/privacy-policy/" target="_blank">Privacy Policy</a>
+                    <a href="https://www.spotify.com/pk-en/legal/cookies-policy/" target="_blank">Cookies</a>
+                    <a href="https://www.spotify.com/pk-en/legal/privacy-policy/#s3" target="_blank">About Ads</a>
+                    <a href="https://www.spotify.com/pk-en/accessibility/" target="_blank">Accessibility</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="right">
+            <div class="header p-1 bg-black m-1 rounded">
+
+                <div class="hamburger">☰</div>
+                <div class="nav">
+                    <i class="hgi hgi-stroke hgi-arrow-left-01"></i>
+                    <i class="hgi hgi-stroke hgi-arrow-right-01"></i>
+
+                </div>
+
+                <div class="buttons">
+                    <button class="sign-up">Sign Up</button>
+                    <button class="login">Log in</button>
+                </div>
+            </div>
+
+            <div class="spotify-playlists">
+                <h1>Spotify Playlists</h1>
+                <div class="cardContainer">
+
+                   
+                    <div class="card bg-black p-1 m-1 rounded" onclick="main(this)" data-folder="muisc">
+                        <div class="play"><i class="hgi-stroke hgi-play"></i></div>
+                        <div class="imag"><img src="/musicThum.jpeg" alt="Image"></div>
+                        <h2>Trending Music</h2>
+                        <p>Listen beautiful Muiscs as you Wish</p>
+                    </div>
+
+                    <div class="card bg-black p-1 m-1 rounded" onclick="main(this)" data-folder="songs">
+                        <div class="play"><i class="hgi-stroke hgi-play"></i></div>
+                        <div class="imag"><img src="/songThumb.jpeg" alt="Image"></div>
+                        <h2>Songs</h2>
+                        <p>Increase your happiness to watch this playlist</p>
+                    </div>
+                    
+                    <div class="card bg-black p-1 m-1 rounded" onclick="main(this)" data-folder="naat">
+                        <div class="play"><i class="hgi-stroke hgi-play"></i></div>
+                        <div class="imag"><img src="/masjidNabvi.jpeg" alt="Image"></div>
+                        <h2>Naats</h2>
+                        <p>Listen beautiful naats</p>
+                    </div>
+
+                    <div class="card bg-black p-1 m-1 rounded" onclick="main(this)" data-folder="status">
+                        <div class="play"><i class="hgi-stroke hgi-play"></i></div>
+                        <div class="imag"><img src="/statusT.jpeg" alt="Image"></div>
+                        <h2>Status</h2>
+                        <p>Status for short time</p>
+                    </div>
+
+                </div>
+
+                    
+
+                </div>
+
+                <div class="playBar">
+                    <div class="currentTime"></div>
+                    <div id="sName"></div>
+                    <div class="icons">
+
+                        <div id="prev"><i class="fa-solid fa-backward"></i></div>
+                        <div id="play"><i class="fa-solid fa-play"></i></div>
+                        <div id="next"><i class="fa-solid fa-forward"></i></div>
+                    </div>
+
+                    <div id="aName"></div>
+
+                    <div class="totalTime"></div>
+                    <div class="seekbar">
+                        <div class="black"></div>
+                        <div class="circle">
+
+                        </div>
+                    </div>
+
+                    <div class="vol" style="background-color: red;">
+
+                        <!-- <div class="volIcon"><i class="hgi hgi-stroke hgi-volume-low"></i></div> -->
+                        <h3>Volume</h3>
+                        <div class="volumeSlider">
+                            <div class="green"></div>
+                            <div class="Vcircle"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/script.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <style>
+        body {
+            background-color: black;
+            color: #32CD32;
+            background-image: url("/bg.jpg");
+            background-size: cover;
+            /* Scales image to cover entire area */
+            background-repeat: no-repeat;
+            /* Prevents tiling */
+            background-position: center;
+            /* Keeps it centered */
+        }
+
+        .head {
+            background-color: cyan;
+            height: 50px;
+            width: 99vw;
+            color: black;
+            margin: auto;
+
+        }
+
+        .head .welcome {
+            color: black;
+            text-align: center;
+            padding: 10px;
+
+        }
+
+        .mainB {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80vh;
+            width: 90vw;
+            margin: auto;
+
+        }
+
+        .main {
+            background-color: rgb(10, 10, 10, 0.4);
+            border-radius: 5px;
+            height: 50vh;
+            width: 50vw;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            bottom: 9px;
+            gap: 30px;
+
+        }
+
+        .mainB .main .detail {
+            color: #80fe80;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: auto;
+            padding-left: 30px;
+        }
+
+        .mainB .main .choice {
+            margin: 10px;
+            padding: 10px;
+            border: 2px solid black;
+            border-radius: 5px;
+            background-color: white;
+            color: black;
+            width: 100%;
+            outline: none;
+        }
+
+        .mainB .main .choice:focus {
+            border: #32CD32;
+            outline: none;
+        }
+
+
+        .mainB .main .btn {
+            height: 39px;
+            width: 143px;
+            background-color: black;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .mainB .main .btn:hover {
+            background-color: rgb(45, 44, 44);
+        }
+
+        .btm {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+            background-color: cyan;
+            color: black;
+        }
+        @media screen and (max-width:630px){
+            .main{
+                width: 80vw;
+                align-items: center;
+                justify-content: center;
+            }
+            .head, .btm{
+                width: 100vw;
+            }
+            
+        }
+         @media screen and (max-width:400px){
+            .main{
+                width: 80vw;
+                align-items: center;
+                justify-content: center;
+                padding-right: 45px;
+            }
+            .head, .btm{
+                width: 100vw;
+            }
+            .btn{
+                width: 100px;
+            
+            }
+            
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <nav class="head">
+        <h1 class="welcome">Welcome to Quiz Master</h1>
+    </nav>
+
+    <div class="mainB">
+
+        <div class="main">
+            <form id="inputForm">
+
+                <p class="detail">Enter Your Name</p>
+                <input type="text" id="name" placeholder="Enter your name" required class="choice">
+                <br>
+
+                <p class="detail">Choose Subject</p>
+                <select name="Subjects" id="Subject-select" required class="choice">
+
+                    <option value="">--Select a Subject--</option>
+                    <option value="OperatingSystem"> Operating System </option>
+                    <option value="LinearAlgebra"> Linear Algebra </option>
+                    <option value="WebDevelopement"> Web Developement </option>
+                    <option value="communicationSkill"> Communication Skills </option>
+                    <option value="ProfessionalPractice"> Professional Practice </option>
+
+                </select>
+            </form>
+
+            <button id="quizRules" class="btn">Next</button>
+        </div>
+    </div>
+
+    <footer class="btm">
+        Solve Quiz & Test Your knowledge
+    </footer>
+
+    <script>
+
+        const selectedSubject = '';
+        const playerName = '';
+
+        document.getElementById('quizRules').addEventListener('click', getInputValue);
+
+        // function to access the values of player and subject
+        function getInputValue() {
+
+            const selectedSubject = document.getElementById('Subject-select').value;
+            const playerName = document.getElementById('name').value;
+            console.log("selected subject :" + selectedSubject);
+            console.log("subject " + selectedSubject);
+            if (playerName === '' || selectedSubject === '') {
+                alert("Please fill all fields ");
+            } else {
+
+
+                localStorage.setItem('selectedSubject', selectedSubject);
+                localStorage.setItem('playerName', playerName);
+                window.location.href = "quizRule.html";
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

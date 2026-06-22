@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Rules</title>
+    <style>
+        body{
+            color: white;
+            background-color: black;
+        }
+        .header {
+            background-color: aqua;
+            color: black;
+            font-size: 1rem;
+            height: 50px;
+            width: 99vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            margin: auto
+
+        }
+        .header .top{
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        .pre{
+            text-align: center;
+            font-size: 2em;
+            color: yellow;
+            font-weight: bold;
+            /* text-shadow: 0px 0px 5px white; */
+        }
+        .rules{
+            background-color: rgb(120, 203, 203,0.5);
+            color: yellow;
+            font-size: 1.5em;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px;
+            text-align: center;
+           
+        }
+        #startQuiz {
+            display: block;
+            margin: auto;
+            height: 40px;
+            width: 20vw;
+            background-color: aqua;
+            color: black;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        #startQuiz:hover{
+            background-color: rgb(98, 228, 228);
+        }
+
+        
+    </style>
+   
+</head>
+<body>
+
+    <div class="header">
+    <div id="displayPlayer" class="top"></div>
+      <div id="displaySubject" class="top"></div>
+    </div>
+    
+    <h1 class="pre">Quiz Rules </h1>
+
+    <div class="rules">
+
+        <p>There are 10 questions in the quiz</p>
+        <p>You have 15 seconds to answer each question.</p>
+        <p>Each correct answer is worth 1 point.</p>
+        <p>Once the quiz starts, the timer will run continuously, so stay focused!</p>
+        <p>You cannot change your answer once you have submitted it.</p>
+        <p>Your score will be displayed at the end of the quiz along with your percentage and remarks.</p>
+        <p id="luck">Best of Luck ☺</p>
+
+    </div>
+
+    <button id="startQuiz">Start Quiz </button>
+
+    <script>
+
+        const selectedSubject = localStorage.getItem('selectedSubject');
+        const playerName = localStorage.getItem('playerName');
+        let subjectToDisplay;
+
+        switch(selectedSubject){
+            case "OperatingSystem":{
+                subjectToDisplay = "Operating System";
+                break;
+            }
+            case "LinearAlgebra":{
+                subjectToDisplay = "Linear Algebra";
+                break;
+            }
+            case "ProfessionalPractice":{
+                subjectToDisplay = "Professional Practice";
+                break;
+            }
+            case "WebDevelopement":{
+                subjectToDisplay = "Web Developement";
+                break;
+            }
+            case "communicationSkill":{
+                subjectToDisplay = "Communication Skills";
+                break;
+            }
+            default:{
+                console.log("Invalid Subject");
+            }
+        }
+
+
+        let displayPlayer = document.getElementById('displayPlayer');
+        let displaySubject = document.getElementById('displaySubject');
+        
+        displayPlayer.textContent = `Player Name: ${playerName}`;
+        displaySubject.textContent = `Subject Name: ${subjectToDisplay}`;
+        
+
+        document.getElementById('startQuiz').addEventListener('click',setValues);
+
+        function setValues(){
+
+            localStorage.setItem('selectedSubject',selectedSubject);
+            localStorage.setItem('playerName',playerName);
+            window.location.href = "quizStart.html"; 
+        }            
+       
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,444 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+}
+
+.mainImg {
+   margin: 0;
+  padding: 0;
+  min-height: 100vh; /* poori screen cover kare */
+  
+  background-image: url("/imagesFolder/backgroundImg.jpg");
+  background-size: cover;      /* Image ko proportionally adjust kare */
+  background-position: center; /* Hamesha center me rakhe */
+  background-repeat: no-repeat; /* Repeat na ho */
+  background-attachment: fixed; /* (optional) scroll ke sath fixed rahe */
+}
+
+.OverMain {
+    height: 100vh;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+
+}
+
+.mainImg .OverMain .header {
+    height: 10vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.mainImg .OverMain .header .logo img {
+    height: 245px;
+    width: 436px;
+    object-fit: contain;
+    margin-left: 164px;
+    margin-top: 20px;
+
+}
+
+.mainImg .OverMain .header .signIn {
+    background-color: red;
+    color: white;
+    padding: 10px 20px;
+    margin-right: 145px;
+    font-size: 34px;
+    font-weight: bold;
+    height: 76px;
+    width: 215px;
+    border-radius: 10px;
+    border: none;
+    transition: background-color ease-in 0.4s;
+}
+
+.mainImg .OverMain .header .signIn:hover {
+    background-color: rgb(179, 18, 18);
+    cursor: pointer;
+
+}
+
+.mainImg .OverMain .mainContent {
+    /* background-color: aliceblue; */
+    height: 300px;
+
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.mainImg .OverMain .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* background-color: red; */
+    height: 70vh;
+    width: 50vw;
+    margin: 80px auto;
+}
+
+.mainImg .OverMain .mainContent .heading {
+    color: white;
+    font-weight: bold;
+    font-size: 145px;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.mainImg .OverMain .mainContent .heading2 {
+    font-size: 5em;
+    font-weight: bold;
+    line-height: 2;
+}
+
+.mainImg .OverMain .mainContent .paragraph {
+    font-size: 43px;
+    font-weight: bold;
+    line-height: 2;
+}
+
+.mainImg .OverMain .mainContent input {
+    background-color: rgb(100, 90, 90, 0.6);
+    color: whitesmoke;
+    height: 90px;
+    width: 647px;
+    font-weight: normal;
+    font-size: 37px;
+    padding: 10px 20px;
+    margin-left: 40px;
+    border-radius: 10px;
+}
+
+.mainImg .OverMain .mainContent .start {
+    background-color: red;
+    color: white;
+    padding: 10px 20px;
+    margin-right: 145px;
+    font-size: 34px;
+    font-weight: bold;
+    height: 90px;
+    width: 276px;
+    border-radius: 10px;
+    border: none;
+    transition: background-color ease-in 0.4s;
+
+}
+
+.mainImg .OverMain .mainContent .start:hover {
+    background-color: rgb(179, 18, 18);
+    cursor: pointer;
+
+}
+
+.mainImg .OverMain .mainContent .enter {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+
+.mainImg .OverMain .mainContent .color {
+    color: white;
+
+
+}
+
+
+.otherBody {
+    background: radial-gradient(50% 500% at 50% -420%, rgba(64, 97, 231, 0.4) 80%, rgba(0, 0, 0, 0.1) 100%), black;
+    height: 100vh;
+    width: 100%;
+    border-top: 10px solid rgb(184, 68, 87);
+    border-top-left-radius: 15%;
+    border-top-right-radius: 15%;
+    position: absolute;
+    top: 90%;
+
+}
+
+.otherBody .tre {
+    color: white;
+    /* background-color: aqua; */
+    margin-left: 135px;
+    margin-top: 135px;
+    height: 70px;
+
+    font-size: 57px;
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.otherBody .dramas {
+    /* background-color: aqua; */
+    height: 50vh;
+    width: 85vw;
+    color: red;
+    margin: 20px auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+}
+
+.otherBody .dramas .trnd {
+    /* background-color: red; */
+    border: 2px solid black;
+    height: 500px;
+    width: 400px;
+    border-radius: 10px;
+    position: relative;
+    transition: transform 0.3s ease;
+
+
+}
+
+.otherBody .dramas .trnd:hover {
+    transform: translateY(-25px);
+    cursor: pointer;
+}
+
+.otherBody .dramas .trnd .number-overlay {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    font-size: 200px;
+    font-weight: bold;
+    color: black;
+    text-shadow:
+        -3px 4px 0 white, 3px 4px 0 white, -1px -3px 0 white, 4px -1px 0 white;
+    z-index: 1;
+
+}
+
+.otherBody .dramas .trnd img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.otherBody .pInfo {
+
+    height: 700px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-left: 20px;
+    margin-top: 40px;
+}
+
+.otherBody .pInfo .info {
+    background-color: rgb(42, 8, 94);
+    color: white;
+    height: 600px;
+    width: 500px;
+    border-radius: 10px;
+    position: relative;
+
+}
+
+.info .heading {
+    padding: 20px;
+    font-size: 50px;
+    font-weight: bolder;
+}
+
+.info .para {
+    padding: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.info svg {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+}
+
+@media screen and (max-width:2000px) {
+    .otherBody .pInfo {
+        flex-direction: column;
+        gap: 20px;
+        height: 100vh;
+
+    }
+
+    .otherBody .pInfo .info {
+        width: 100vw;
+        margin: 10px;
+    }
+
+
+}
+
+.otherBody .faq {
+    background-color: rgb(46, 41, 41);
+    color: white;
+    height: 150px;
+    width: 70vw;
+    margin: 30px auto;
+    font-size: 3em;
+    font-weight: normal;
+    text-align: left;
+    padding: 70px 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s ease-in;
+}
+
+.otherBody .faq svg {
+    position: absolute;
+    top: 52px;
+    right: 10px;
+
+
+}
+
+.otherBody .faq:hover {
+    background-color: rgb(129, 115, 115);
+    cursor: pointer;
+}
+
+.otherBody .para {
+    /* background-color: aqua; */
+    font-size: 2rem;
+    text-align: left;
+    font-weight: 400;
+}
+
+.otherBody .email {
+    /* background-color: aliceblue; */
+    height: 15vh;    
+    padding-top: 45px;
+   
+
+}
+.otherBody .email .wrap .enter{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;          
+
+}
+
+.otherBody .email .wrap .enter button {
+    background-color: red;
+    color: white;
+    padding: 10px 20px;
+    margin-right: 145px;
+    font-size: 34px;
+    font-weight: bold;
+    height: 90px;
+    width: 296px;
+    border-radius: 10px;
+    border: none;
+    text-align: left;
+    z-index: 10;
+    transition: background-color ease-in 0.4s;
+}
+
+
+
+.otherBody .email .wrap .enter button:hover {
+    background-color: rgb(179, 18, 18);
+    cursor: pointer;
+
+}
+
+.otherBody .email .wrap .enter input {
+    background-color: rgb(100, 90, 90, 0.6);
+    color: whitesmoke;
+    height: 90px;
+    width: 647px;
+    font-weight: normal;
+    font-size: 37px;
+    padding: 10px 20px;
+    margin-left: 40px;
+    border-radius: 10px;
+}
+@media screen and (max-width:2500px) {
+    .mainImg .OverMain .mainContent .heading {
+        font-size: 8rem;
+    }
+    .mainImg .OverMain .mainContent .paragraph {
+        text-align: center;
+    }
+}
+@media screen and (max-width:2300px) {
+    .mainImg .OverMain .mainContent .heading {
+        font-size: 5rem;
+        margin-top: 10%;
+    }
+    .mainImg .OverMain .mainContent .heading2 {
+        text-align: center;
+        line-height: 1;
+    }
+    
+}
+@media screen and (max-width:1100px) {
+    .mainImg .OverMain .mainContent .heading2 {
+        font-size: 4rem;
+    }
+    .mainImg .OverMain .mainContent .paragraph {
+        font-size: 32px;
+        text-align: center;
+    }
+    .mainImg .OverMain .mainContent .enter {
+        margin-left: 10%;
+    }
+    .mainImg .OverMain .mainContent input {
+        margin-left: 5%;
+
+    }
+}
+@media screen and (max-width:900px) {
+    .mainImg .OverMain .mainContent .heading {
+        /* font-size: 4rem; */
+        margin-left: 25%;
+    }
+    .mainImg .OverMain .mainContent .heading2 {
+        margin-left: 17%;
+    }
+    .mainImg .OverMain .mainContent .paragraph {
+        /* font-size: 27px;
+        text-align: center; */
+        margin-left: 28%;
+    }
+    
+    /* .mainImg .OverMain .mainContent .heading2 {
+        font-size: 3rem;
+        margin-left: 10%;
+    }
+    .mainImg .OverMain .mainContent .paragraph {
+        font-size: 27px;
+        text-align: center;
+    }
+    .mainImg .OverMain .mainContent .enter {
+        flex-direction: column;
+        gap: 20px;
+        margin-left: 0%;
+    }
+    .mainImg .OverMain .mainContent input {
+        width: 80vw;
+        margin-left: 0%;
+
+    }
+    .mainImg .OverMain .mainContent .start {
+        width: 80vw;
+        margin-right: 0%;
+    } */
+    
+}

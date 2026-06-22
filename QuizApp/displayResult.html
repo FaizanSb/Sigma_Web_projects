@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Result</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background-color: aqua;
+            color: black;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* Results container */
+        .result {
+            background-color: azure;
+            color: black;
+            width: 80%;
+            max-width: 800px;
+            margin: auto;
+            margin-top: 70px; /* space for header */
+            padding: 20px;
+            border-radius: 10px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            /* gap: 15px; */
+            box-shadow: 0px 0px 15px rgba(255,255,255,0.2);
+        }
+
+        /* Result items */
+        .rslt {
+            background-color: yellow;
+            text-align: center;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Back button */
+        #back {
+            padding: 12px;
+            font-weight: bold;
+            background-color: aqua;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #back:hover {
+            background-color: #00cccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="header">Student Result</h1>
+
+    <div class="result">
+        <h3 id="studentName" class="rslt"></h3>
+        <h3 id="subjectSelected" class="rslt"></h3>
+        <h3 id="totalQuestion" class="rslt"></h3>
+        <h3 id="correctQuestion" class="rslt"></h3>
+        <h3 id="incorrectQuestion" class="rslt"></h3>
+        <h3 id="percent" class="rslt"></h3>
+        <h3 id="remarks" class="rslt"></h3>
+        <button type="submit" id="back">Go Back to Home</button>
+    </div>   
+
+    <script>
+        const playerName = localStorage.getItem('playerName');
+        const subjectName = localStorage.getItem('subjectName');
+        const totalQuestions = Number(localStorage.getItem('totalQuestions'));
+        const correctAnswer = Number(localStorage.getItem('correctAnswer'));
+        const incorrectAnswer = Number(localStorage.getItem('incorrectAnswer'));
+
+        const subjects = {
+            "OperatingSystem": "Operating System",
+            "LinearAlgebra": "Linear Algebra",
+            "ProfessionalPractice": "Professional Practice",
+            "WebDevelopement": "Web Development",
+            "communicationSkill": "Communication Skills"
+        };
+
+        const subjectToDisplay = subjects[subjectName] || "Unknown Subject";
+
+        document.getElementById('studentName').textContent = `Player Name: ${playerName}`;
+        document.getElementById('subjectSelected').textContent = `Subject: ${subjectToDisplay}`;
+        document.getElementById('totalQuestion').textContent = `Total Questions: ${totalQuestions}`;
+        document.getElementById('correctQuestion').textContent = `Correct Answers: ${correctAnswer}`;
+        document.getElementById('incorrectQuestion').textContent = `Incorrect Answers: ${incorrectAnswer}`;
+
+        const Percentage = ((correctAnswer / totalQuestions) * 100).toFixed(2);
+        document.getElementById('percent').textContent = `Percentage: ${Percentage}%`;
+
+        const remarks = document.getElementById('remarks');
+        remarks.textContent = Percentage >= 60 ? `Remarks: Pass` : `Remarks: Fail`;
+
+        document.getElementById('back').addEventListener('click', () => {
+            window.location.href = "/index.html";
+        });
+    </script>
+</body>
+</html>

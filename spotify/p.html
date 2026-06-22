@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .playBar {
+            background-color: rgb(57 76 57);
+            width: 72%;
+            height: 90px;
+            padding: 0 5px;
+            box-sizing: border-box;
+            position: fixed;
+            left: 63%;
+            bottom: 15px;
+            transform: translateX(-50%);
+            border-radius: 5px;
+            overflow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .seekbar {
+            width: 80%;
+            height: 3px;
+            background-color: #ddd;
+            border-radius: 2px;
+            position: absolute;
+            bottom: 0;
+            cursor: pointer;
+            border: 2px solid red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="playBar">
+        <div class="seekbar">
+            <div class="circle">
+
+            </div>
+        </div>
+        <i class="fa-solid fa-backward"></i>
+        <i class="fa-solid fa-play"></i>
+        <i class="fa-solid fa-forward"></i>
+    </div>
+</body>
+
+</html>

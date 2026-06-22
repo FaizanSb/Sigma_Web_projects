@@ -1,0 +1,63 @@
+/* indexStyle.css */
+body {
+  background-color: #003366; /* Dark Blue */
+  color: #FFD700; /* Golden */
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.container {
+  background-color: #004080; /* Slightly lighter blue */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  color: #FFD700; /* Golden */
+}
+
+button {
+  background-color: #FFD700; /* Golden */
+  color: #003366; /* Dark Blue */
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 5px;
+}
+
+button:hover {
+  background-color: #FFC000; /* Slightly darker golden */
+}
+
+/* Align Start and Pause buttons in the same line */
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+textarea {
+  width: 90%;
+  padding: 10px;
+  border: 2px solid #FFD700; /* Golden */
+  background-color: #F0E68C; /* Light golden */
+  color: #003366; /* Dark Blue */
+      margin-top: 20px;
+}
+
+#messageBox {
+  margin-top: 10px;
+  font-size: 16px;
+}
+/* Align Summarize and Save buttons in the same line */
+.summary-button-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Navbar Styling */
+
